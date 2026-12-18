@@ -28,7 +28,7 @@ def load_networks():
     ipv4_records = []
     ipv6_records = []
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
+    base_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "db")
 
     for filename, isp_name in FILES.items():
         file_path = os.path.join(base_dir, filename)

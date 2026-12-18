@@ -24,11 +24,12 @@ echo "==> Starting deployment"
 cd "$APP_DIR"
 
 echo "==> uv: $("$UV" --version)"
-echo "==> Python: $("$UV" run python --version)"
-echo "==> Python path: $("$UV" run which python)"
 
 echo "==> Installing dependencies"
 "$UV" sync --frozen
+
+echo "==> Python: $("$UV" run --frozen python --version)"
+echo "==> Python path: $("$UV" run --frozen which python)"
 
 # 创建临时数据库目录
 #
@@ -125,17 +126,17 @@ download_file \
     "https://github.com/sapics/ip-location-db/releases/download/latest/dbip-city-ipv4.mmdb" \
     "dbip-city-ipv4.mmdb" || true
 
-# # 下载 DBIP City IPv6
+# 下载 DBIP City IPv6
 
-# download_file \
-#     "https://github.com/sapics/ip-location-db/releases/download/latest/dbip-city-ipv6.mmdb" \
-#     "dbip-city-ipv6.mmdb" || true
+download_file \
+    "https://github.com/sapics/ip-location-db/releases/download/latest/dbip-city-ipv6.mmdb" \
+    "dbip-city-ipv6.mmdb" || true
 
-# # 下载 GeoLite2 City IPv4
+# 下载 GeoLite2 City IPv4
 
-# download_file \
-#     "https://github.com/sapics/ip-location-db/releases/download/latest/geolite2-city-ipv4.mmdb" \
-#     "geolite2-city-ipv4.mmdb" || true
+download_file \
+    "https://github.com/sapics/ip-location-db/releases/download/latest/geolite2-city-ipv4.mmdb" \
+    "geolite2-city-ipv4.mmdb" || true
 
 # 下载 GeoLite2 City IPv6
 
@@ -207,7 +208,7 @@ echo "==> Building ISP database"
 
 cd "$DB_DIR"
 
-"$UV" run build_isp_mmdb.py
+"$UV" run "$APP_DIR/scripts/build_isp_mmdb.py"
 
 cd "$APP_DIR"
 
