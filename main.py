@@ -3,11 +3,11 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import FastAPI, Request, Path
-from pydantic import IPvAnyAddress
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import PlainTextResponse
 
 from db import crud
+from models.ip_address import IPAddress
 from models.response import ModelResponseClient, ModelResponseGeolocation
 
 
@@ -111,7 +111,7 @@ async def get_client(request: Request):
 
 @app.get("/{ip_address}", summary="返回 指定 IP 地址的 地理信息", response_model=ModelResponseGeolocation)
 async def lookup_ip(
-        ip_address: Annotated[IPvAnyAddress,Path(title="IP 地址")],
+        ip_address: Annotated[IPAddress,Path(title="IP 地址")],
 ):
     ip = ip_address
 
@@ -145,7 +145,7 @@ async def lookup_ip(
                  }  
         )
 async def lookup_ip_country(
-        ip_address: Annotated[IPvAnyAddress,Path(title="IP 地址")],
+        ip_address: Annotated[IPAddress,Path(title="IP 地址")],
 ):
     ip = ip_address
 
@@ -170,7 +170,7 @@ async def lookup_ip_country(
                  }  
         )
 async def lookup_ip_isp(
-        ip_address: Annotated[IPvAnyAddress,Path(title="IP 地址")],
+        ip_address: Annotated[IPAddress,Path(title="IP 地址")],
 ):
     ip = ip_address
 
